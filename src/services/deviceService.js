@@ -1,6 +1,6 @@
-import { apiClient } from './apiClient';
+import { apiClient } from "./apiClient";
 
 export const apiDevice = {
-  getDevices: () => apiClient.get('/devices'),
-  createDevice: (credentials) => apiClient.post('/devices',credentials),
+  getDevices: () => apiClient.get("/devices/client"),
+  createDevice: (credentials) => apiClient.post("/devices/client", credentials),
 };

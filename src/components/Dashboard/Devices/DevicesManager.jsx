@@ -30,17 +30,17 @@ const DevicesManager = () => {
 
 
   return (
-    <div className="space-y-2">
+    <div className="space-y-4">
       <SectionHeader 
         title="TELEMETRY_NODES" 
         count={devices.length} 
-        actionText="Insert Device" 
+        actionText="Add Device" 
         onAction={() => setShowForm(true)} 
       />
 
       {showForm ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-          <div className={`w-full max-w-md bg-neutral-900 border border-neutral-800 p-8 rounded-3xl shadow-2xl`}>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+          <div className={`w-full max-w-md bg-neutral-900 border border-neutral-800/80 p-8 rounded-2xl shadow-2xl`}>
             <DeviceForm
               onSuccess={(newDevice) => {
                 setDevices((prev) => [...prev, newDevice]);
@@ -51,15 +51,18 @@ const DevicesManager = () => {
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
           {devices.length === 0 ? (
             <div
-              className={`col-span-full h-64 flex flex-col items-center justify-center opacity-30 border-2 border-dashed border-neutral-800 rounded-[2rem]`}
+              className={`col-span-full h-56 flex flex-col items-center justify-center border border-dashed border-neutral-800 rounded-xl`}
             >
-              <div className="text-4xl mb-4">◈</div>
-              <p className="text-[10px] font-mono uppercase tracking-[0.3em]">
-                No_Devices_Found
-              </p>
+              <div className="text-3xl mb-3 text-neutral-700">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                  <rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/>
+                </svg>
+              </div>
+              <p className="text-sm text-neutral-600 font-medium">No devices registered</p>
+              <p className="text-xs text-neutral-700 mt-1">Add your first device to get started</p>
             </div>
           ) : (
             devices.map((device, index) => (

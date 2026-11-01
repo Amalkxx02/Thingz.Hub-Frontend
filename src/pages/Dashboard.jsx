@@ -33,8 +33,26 @@ const Dashboard = ({ page = "" }) => {
   // );
 
   const navLinks = [
-    { label: "Devices", path: "/devices", id: "devices" },
-    { label: "Things", path: "/things", id: "things" },
+    {
+      label: "Devices",
+      path: "/devices",
+      id: "devices",
+      icon: (
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/>
+        </svg>
+      ),
+    },
+    {
+      label: "Things",
+      path: "/things",
+      id: "things",
+      icon: (
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+        </svg>
+      ),
+    },
   ];
 
   const getPageHeader = () => {
@@ -97,48 +115,57 @@ const Dashboard = ({ page = "" }) => {
     >
       <VectorBackground />
 
+      {/* Top Header */}
       <header
-        className={`relative z-30 shrink-0 flex items-center justify-between py-2 px-2 border-b border-emerald-500/25 bg-[#0B0E14]/75 backdrop-blur-[5px]`}
+        className={`relative z-30 shrink-0 flex items-center justify-between py-3 px-5 border-b border-white/5 bg-[#0D1017]/80 backdrop-blur-md`}
       >
-        {/*  backdrop-blur-[5px] */}
-        <div>
-          <Link to="/">
-            <h2 className="text-xl font-bold">
-              <Logo />
-            </h2>
-          </Link>
-        </div>
-        <div>
-          <ProfileDropdown />
-        </div>
+        <Logo />
+        <ProfileDropdown />
       </header>
 
-      <div className="flex flex-1 overflow-hidden relative z-20 ">
+      <div className="flex flex-1 overflow-hidden relative z-20">
+        {/* Sidebar */}
         <aside
-          className={`hidden md:flex w-15 hover:w-30 transition-all duration-200 ease-in-out flex-col items-center py-2 group overflow-hidden border-r border-emerald-500/25 bg-[#0B0E14]/75 backdrop-blur-[2px]`}
+          className={`hidden md:flex w-16 hover:w-52 transition-all duration-250 ease-in-out flex-col py-4 group overflow-hidden border-r border-white/5 bg-[#0D1017]/60 backdrop-blur-sm`}
         >
-          <nav className="flex flex-col gap-2 mt-auto w-full px-2">
-            <p className="opacity-0 group-hover:opacity-50 text-xs font-mono mb-2 text-center transition-opacity duration-300 whitespace-nowrap overflow-hidden">
-              NAVIGATION
-            </p>
+          <nav className="flex flex-col gap-1 w-full px-2 mt-2">
+            {/* Home link */}
+            <Link
+              to="/"
+              className={`h-10 rounded-lg font-medium text-sm transition-all duration-200 flex items-center overflow-hidden whitespace-nowrap ${
+                page === ""
+                  ? "bg-emerald-500/10 text-emerald-400"
+                  : "text-neutral-400 hover:text-white hover:bg-white/5"
+              }`}
+            >
+              <div className="min-w-[3rem] flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+                </svg>
+              </div>
+              <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-200 text-sm">
+                Home
+              </span>
+            </Link>
+
+            <div className="h-px bg-white/5 mx-2 my-1" />
 
             {navLinks.map((link) => {
               const isActive = page === link.id;
-
               return (
                 <Link
                   key={link.id}
                   to={link.path}
-                  className={`h-11 rounded-xl font-bold text-sm transition-all duration-300 flex items-center overflow-hidden whitespace-nowrap ${
+                  className={`h-10 rounded-lg font-medium text-sm transition-all duration-200 flex items-center overflow-hidden whitespace-nowrap ${
                     isActive
-                      ? `bg-neutral-800 text-white`
-                      : "hover:bg-neutral-500/10 opacity-80 hover:opacity-100"
+                      ? "bg-emerald-500/10 text-emerald-400"
+                      : "text-neutral-400 hover:text-white hover:bg-white/5"
                   }`}
                 >
-                  <div className="min-w-[2rem] flex items-center justify-center text-lg">
-                    {link.label.charAt(0)}
+                  <div className="min-w-[3rem] flex items-center justify-center">
+                    {link.icon}
                   </div>
-                  <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-200 text-sm">
                     {link.label}
                   </span>
                 </Link>
@@ -147,23 +174,26 @@ const Dashboard = ({ page = "" }) => {
           </nav>
         </aside>
 
+        {/* Main content */}
         <main className="flex-1 flex flex-col relative overflow-hidden">
-          <div className="flex-1 overflow-y-auto p-1 md:p-2">
+          <div className="flex-1 overflow-y-auto p-4 md:p-6">
             {renderContent()}
           </div>
         </main>
       </div>
 
-      {/* Bottom Navigation for Mobile */}
-      <nav className="md:hidden relative z-30 shrink-0 flex items-center justify-around w-full border-t border-emerald-500/25 bg-[#020618]/85 backdrop-blur-md p-2">
+      {/* Mobile Bottom Navigation */}
+      <nav className="md:hidden relative z-30 shrink-0 flex items-center justify-around w-full border-t border-white/5 bg-[#0D1017]/90 backdrop-blur-md py-2 px-4">
         <Link
           to="/"
-          className={`flex flex-col items-center justify-center w-16 h-12 rounded-xl transition-all duration-300 ${
-            page === "" ? "bg-emerald-500/10 text-emerald-400" : "text-slate-400 hover:text-white"
+          className={`flex flex-col items-center justify-center gap-1 px-4 py-1.5 rounded-lg transition-all duration-200 ${
+            page === "" ? "text-emerald-400" : "text-neutral-500 hover:text-white"
           }`}
         >
-          <span className="text-xl font-bold">H</span>
-          <span className="text-[10px] font-mono mt-0.5">Home</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+          <span className="text-[10px] font-medium">Home</span>
         </Link>
         {navLinks.map((link) => {
           const isActive = page === link.id;
@@ -171,12 +201,12 @@ const Dashboard = ({ page = "" }) => {
             <Link
               key={link.id}
               to={link.path}
-              className={`flex flex-col items-center justify-center w-16 h-12 rounded-xl transition-all duration-300 ${
-                isActive ? "bg-emerald-500/10 text-emerald-400" : "text-slate-400 hover:text-white"
+              className={`flex flex-col items-center justify-center gap-1 px-4 py-1.5 rounded-lg transition-all duration-200 ${
+                isActive ? "text-emerald-400" : "text-neutral-500 hover:text-white"
               }`}
             >
-              <span className="text-xl font-bold">{link.label.charAt(0)}</span>
-              <span className="text-[10px] font-mono mt-0.5">{link.label}</span>
+              {link.icon}
+              <span className="text-[10px] font-medium">{link.label}</span>
             </Link>
           );
         })}
