@@ -148,6 +148,14 @@ export const CARD_TYPE_META = {
     max: 100,
     accent: "emerald",
   },
+  rgb: {
+    id: "rgb",
+    label: "RGB Light",
+    defaultUnit: "",
+    min: 0,
+    max: 255,
+    accent: "violet",
+  },
   vector3: {
     id: "vector3",
     label: "3-Axis Vector",
@@ -220,6 +228,10 @@ export function resolveCardType(thing, overrideType = null) {
   }
 
   const haystack = `${thing?.slug || ""} ${thing?.name || ""} ${thing?.unit || ""}`.toLowerCase();
+
+  if (["rgb", "neopixel", "ws2812", "led_strip", "color_light", "color"].some((kw) => haystack.includes(kw))) {
+    return "rgb";
+  }
 
   // Actuators & Hybrids get interactive controls unless they have a very specific sensor-only type
   const isControllable =
@@ -360,6 +372,7 @@ export function getDemoShowcaseData() {
     { id: "demo-door", device_id: demoDeviceId, slug: "front_door", name: "Front Door Contact", unit: "", thing_type: 0, data_type: 2, is_active: true, hardware_address: "GPIO12" },
     { id: "demo-pump", device_id: demoDeviceId, slug: "water_pump", name: "Water Pump Relay", unit: "", thing_type: 1, data_type: 2, is_active: true, hardware_address: "GPIO26" },
     { id: "demo-dimmer", device_id: demoDeviceId, slug: "fan_speed", name: "Exhaust Fan Speed", unit: "%", thing_type: 1, data_type: 0, is_active: true, hardware_address: "PWM0" },
+    { id: "demo-rgb", device_id: demoDeviceId, slug: "rgb_strip", name: "Desk RGB Strip", unit: "", thing_type: 2, data_type: 4, is_active: true, hardware_address: "GPIO18" },
     { id: "demo-battery", device_id: demoDeviceId, slug: "solar_battery", name: "Backup Battery", unit: "%", thing_type: 0, data_type: 0, is_active: true, hardware_address: "ADC1" },
     { id: "demo-flow", device_id: demoDeviceId, slug: "water_flow", name: "Inlet Flow Rate", unit: "L/min", thing_type: 0, data_type: 1, is_active: true, hardware_address: "GPIO27" },
     { id: "demo-sound", device_id: demoDeviceId, slug: "noise_level", name: "Workshop Noise", unit: "dB", thing_type: 0, data_type: 1, is_active: true, hardware_address: "I2S0" },
@@ -383,6 +396,7 @@ export function getDemoShowcaseData() {
     "demo-door": false,
     "demo-pump": true,
     "demo-dimmer": 65,
+    "demo-rgb": "#10b981",
     "demo-battery": 84,
     "demo-flow": 14.8,
     "demo-sound": 46.2,

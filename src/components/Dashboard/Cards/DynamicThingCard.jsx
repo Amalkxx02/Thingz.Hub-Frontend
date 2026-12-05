@@ -17,6 +17,7 @@ import {
   LocationVisual,
   ActuatorSwitchVisual,
   ActuatorSliderVisual,
+  RgbVisual,
   Vector3Visual,
   StringStatusVisual,
   DictTelemetryVisual,
@@ -40,6 +41,7 @@ const VISUAL_MAP = {
   location: LocationVisual,
   actuator_switch: ActuatorSwitchVisual,
   actuator_slider: ActuatorSliderVisual,
+  rgb: RgbVisual,
   vector3: Vector3Visual,
   string_status: StringStatusVisual,
   dict_telemetry: DictTelemetryVisual,
@@ -174,6 +176,7 @@ export const DynamicThingCard = ({
           <VisualComponent
             value={value}
             unit={card.displayUnit}
+            dataType={card.data_type}
             history={history}
             disabled={isDisabled}
             onCommand={
