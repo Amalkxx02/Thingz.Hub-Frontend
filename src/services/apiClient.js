@@ -1,5 +1,12 @@
-const baseUrl = "https://thingz-hub-backend.onrender.com/api/v1";
-// const baseUrl = "http://192.168.1.54:8000/api/v1";
+export const baseUrl = "https://thingz-hub-backend.onrender.com/api/v1";
+// export const baseUrl = "http://192.168.1.54:8000/api/v1";
+
+export const getWsBaseUrl = () => {
+  if (baseUrl.startsWith("https://")) {
+    return baseUrl.replace("https://", "wss://");
+  }
+  return baseUrl.replace("http://", "ws://");
+};
 
 
 const ironFetch = async (endpoint, customConfig = {}, useRefresh=false) => {
@@ -52,5 +59,6 @@ export const apiClient = {
   get: (endpoint, useRefresh = false) => ironFetch(endpoint, { method: "GET" }, useRefresh),
   post: (endpoint, body, useRefresh = false) => ironFetch(endpoint, { method: "POST", body }, useRefresh),
   put: (endpoint, body) => ironFetch(endpoint, { method: "PUT", body }),
+  patch: (endpoint, body) => ironFetch(endpoint, { method: "PATCH", body }),
   delete: (endpoint) => ironFetch(endpoint, { method: "DELETE" }),
 };

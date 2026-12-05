@@ -1,9 +1,9 @@
-import { apiClient } from './apiClient';
+import { apiClient } from "./apiClient";
 
 export const thingService = {
-  getThingById: (id) => apiClient.get(`/thingz/${id}`),
-  getThingz: () => apiClient.get('/thingz'),
-  getThingsByDevice: (deviceId) => apiClient.get(`/thingz/device/${deviceId}`),
-  updateThing: (id, data) => apiClient.put(`/thingz/${id}`, data),
-  deleteThing: (id) => apiClient.delete(`/thingz/${id}`),
+  getThings: () => apiClient.get("/things"),
+  getThingsByDevice: (deviceId) => apiClient.get(`/things/${deviceId}`),
+  updateThing: (id, data) => apiClient.patch(`/things/${id}`, data),
+  toggleThing: (id) => apiClient.patch(`/things/${id}/status`),
+  deleteThing: (id) => apiClient.delete(`/things/${id}`),
 };

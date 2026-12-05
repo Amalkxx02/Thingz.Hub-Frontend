@@ -10,31 +10,24 @@ const typeMap = {
     label: "Sensor Node",
     badgeClass: "text-slate-300 bg-slate-500/10 border-slate-500/20",
   },
-  2: {
-    label: "Edge Router",
-    badgeClass: "text-rose-300 bg-rose-500/10 border-rose-500/20",
-  },
 };
 
 export const DeviceCard = ({ device }) => {
-  let typeConfig = typeMap[device.type];
-  if (!typeConfig) {
-    typeConfig = device.revoked ? typeMap[2] : typeMap[1];
-  }
-
-  const isRevoked = device.revoked;
-  const isOnline = !isRevoked && device.is_active;
+  const isRevoked = Boolean(device.is_revoked ?? device.revoked);
+  const typeConfig = typeMap[device.type] || typeMap[1];
+  const isActive = Boolean(device.is_active);
+  const isRegistered = Boolean(device.is_registered);
 
   const statusDot = isRevoked
     ? "bg-rose-400"
-    : isOnline
+    : isActive
     ? "bg-emerald-500 shadow-[0_0_6px_rgba(16,185,129,0.5)]"
     : "bg-neutral-500";
 
-  const statusLabel = isRevoked ? "Revoked" : isOnline ? "Online" : "Offline";
+  const statusLabel = isRevoked ? "Revoked" : isActive ? "Active" : "Inactive";
   const statusColor = isRevoked
     ? "text-rose-400"
-    : isOnline
+    : isActive
     ? "text-emerald-400"
     : "text-neutral-400";
 
@@ -75,28 +68,12 @@ export const DeviceCard = ({ device }) => {
           <span className={`font-medium ${statusColor}`}>{statusLabel}</span>
         </div>
 
-        {isRevoked ? (
-          <div className="flex items-center justify-between text-xs">
-            <span className="text-neutral-500">Reason</span>
-            <span className="text-rose-400 font-medium">Auth Failure</span>
-          </div>
-        ) : typeConfig.label === "Gateway Hub" ? (
-          <>
-            <div className="flex items-center justify-between text-xs">
-              <span className="text-neutral-500">Uptime</span>
-              <span className="text-neutral-200 font-mono">242:12:08</span>
-            </div>
-            <div className="flex items-center justify-between text-xs">
-              <span className="text-neutral-500">Signal</span>
-              <span className="text-neutral-200 font-mono">-42 dBm</span>
-            </div>
-          </>
-        ) : (
-          <div className="flex items-center justify-between text-xs">
-            <span className="text-neutral-500">Last seen</span>
-            <span className="text-neutral-200 font-mono">12m ago</span>
-          </div>
-        )}
+        <div className="flex items-center justify-between text-xs">
+          <span className="text-neutral-500">Hardware Handshake</span>
+          <span className={`font-medium ${isRegistered ? "text-emerald-400" : "text-amber-400"}`}>
+            {isRegistered ? "Verified" : "Pending"}
+          </span>
+        </div>
       </div>
 
       {/* Footer */}

@@ -1,5 +1,4 @@
-import React, { useState, useEffect } from "react";
- // Assuming this exists based on AuthPage
+import React, { useState, useEffect, useCallback } from "react";
 import { DeviceForm } from "./DeviceForm";
 import { DeviceCard } from "./DeviceCard";
 import { apiDevice } from "../../../services/deviceService";
@@ -10,37 +9,51 @@ const DevicesManager = () => {
     const saved = localStorage.getItem("devices");
     return saved ? JSON.parse(saved) : [];
   });
+  const [loading, setLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
 
-  const loadDevices = async () => {
+  const loadDevices = useCallback(async () => {
+    setLoading(true);
     try {
       const devicesData = await apiDevice.getDevices();
-      setDevices(devicesData);
-      localStorage.setItem("devices", JSON.stringify(devicesData));
+      const safeDevices = Array.isArray(devicesData) ? devicesData : [];
+      setDevices(safeDevices);
+      localStorage.setItem("devices", JSON.stringify(safeDevices));
     } catch (error) {
       console.error("Failed to fetch user devices", error);
-      setDevices([])
+      setDevices([]);
     } finally {
+      setLoading(false);
     }
-  };
-  
-  useEffect(() => {
-    loadDevices();
   }, []);
 
+  useEffect(() => {
+    loadDevices();
+  }, [loadDevices]);
 
   return (
-    <div className="space-y-4">
-      <SectionHeader 
-        title="TELEMETRY_NODES" 
-        count={devices.length} 
-        actionText="Add Device" 
-        onAction={() => setShowForm(true)} 
+    <div className="space-y-5">
+      <SectionHeader
+        title="Devices"
+        subtitle="Registered hardware hubs & sensor nodes"
+        count={devices.length}
+        actionText="Add Device"
+        actionIcon="plus"
+        onAction={() => setShowForm(true)}
+        rightSlot={
+          <button
+            type="button"
+            onClick={loadDevices}
+            className="h-8 px-3 text-xs font-medium bg-neutral-900/80 border border-white/10 text-neutral-300 hover:text-white hover:border-white/20 rounded-lg transition-colors cursor-pointer"
+          >
+            {loading ? "Syncing..." : "Refresh"}
+          </button>
+        }
       />
 
       {showForm ? (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-          <div className={`w-full max-w-md bg-neutral-900 border border-neutral-800/80 p-8 rounded-2xl shadow-2xl`}>
+          <div className="w-full max-w-md bg-neutral-900 border border-neutral-800/80 p-8 rounded-2xl shadow-2xl">
             <DeviceForm
               onSuccess={(newDevice) => {
                 setDevices((prev) => [...prev, newDevice]);
@@ -51,22 +64,26 @@ const DevicesManager = () => {
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
           {devices.length === 0 ? (
-            <div
-              className={`col-span-full h-56 flex flex-col items-center justify-center border border-dashed border-neutral-800 rounded-xl`}
-            >
-              <div className="text-3xl mb-3 text-neutral-700">
+            <div className="col-span-full h-56 flex flex-col items-center justify-center border border-dashed border-neutral-800 rounded-xl px-4 text-center">
+              <div className="mb-3 text-neutral-700">
                 <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                  <rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/>
+                  <rect width="20" height="14" x="2" y="3" rx="2" />
+                  <line x1="8" x2="16" y1="21" y2="21" />
+                  <line x1="12" x2="12" y1="17" y2="21" />
                 </svg>
               </div>
-              <p className="text-sm text-neutral-600 font-medium">No devices registered</p>
-              <p className="text-xs text-neutral-700 mt-1">Add your first device to get started</p>
+              <p className="text-sm font-medium text-neutral-400">
+                {loading ? "Fetching devices..." : "No devices registered"}
+              </p>
+              <p className="text-xs text-neutral-500 mt-1">
+                Add your first device to get started
+              </p>
             </div>
           ) : (
-            devices.map((device, index) => (
-              <DeviceCard key={index} device={device} />
+            devices.map((device) => (
+              <DeviceCard key={device.id} device={device} />
             ))
           )}
         </div>

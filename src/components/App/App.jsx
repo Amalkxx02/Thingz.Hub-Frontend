@@ -26,7 +26,7 @@ function App() {
   return (
     <>
       <Routes>
-        <Route path="/" element={<Dashboard page="/" />} />
+        <Route path="/" element={<Dashboard page="" />} />
         
         <Route path="/devices" element={<Dashboard page="devices" />} />
         <Route path="/device/:id" element={<Dashboard page="device" />} />
