@@ -22,7 +22,7 @@ import {
   StringStatusVisual,
   DictTelemetryVisual,
   GenericSensorVisual,
-} from "./CardVisuals";
+} from "./TelemetryWidgets";
 
 const VISUAL_MAP = {
   water_level: WaterLevelVisual,

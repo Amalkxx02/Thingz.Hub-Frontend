@@ -1,13 +1,13 @@
-export const baseUrl = "https://thingz-hub-backend.onrender.com/api/v1";
-// export const baseUrl = "http://192.168.1.54:8000/api/v1";
+// export const baseUrl = "https://thingz-hub-backend.onrender.com/api/v1";
+export const baseUrl = "http://127.0.0.1:8000/api/v1";
 
-export const getWsBaseUrl = (baseUrl) => {
-  if (baseUrl.startsWith("https://")) {
-    return baseUrl.replace("https://", "wss://");
+export const getWsBaseUrl = (url = baseUrl) => {
+  if (url.startsWith("https://")) {
+    return url.replace("https://", "wss://");
   }
 
-  if (baseUrl.startsWith("http://")) {
-    return baseUrl.replace("http://", "ws://");
+  if (url.startsWith("http://")) {
+    return url.replace("http://", "ws://");
   }
 
   throw new Error("Invalid base URL protocol");
