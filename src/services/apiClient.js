@@ -1,7 +1,7 @@
 import { emitBackendError } from "../utils/errorBus";
 
-// export const baseUrl = "https://thingz-hub-backend.onrender.com/api/v1";
-export const baseUrl = "http://127.0.0.1:8000/api/v1";
+export const baseUrl = "https://thingz-hub-backend.onrender.com/api/v1";
+// export const baseUrl = "http://127.0.0.1:8000/api/v1";
 
 export const getWsBaseUrl = (url = baseUrl) => {
   if (url.startsWith("https://")) {

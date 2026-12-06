@@ -8,30 +8,11 @@ import { ThemeToggle } from "../components/common/ThemeToggle";
 
 import DevicesManager from "../components/Dashboard/Devices/DevicesManager";
 import DeviceDetails from "../components/Dashboard/Devices/DeviceDetails";
+
 import ThingsManager from "../components/Dashboard/Things/ThingsManager";
 import HomeManager from "../components/Dashboard/HomeManager";
-import { VectorBackground } from "../components/styles/VectorBackground";
 
 const Dashboard = ({ page = "" }) => {
-  // React.useEffect(() => {
-  //   const fetchActive = async () => {
-  //     try {
-  //       const things = await thingService.getThingzWithMeta();
-  //       const ids = [...new Set(things.map((t) => t.device_id || t.deviceId))];
-  //       setActiveDeviceIds(ids);
-  //     } catch (err) {
-  //       console.error("Topology_Sync_Fault:", err);
-  //     }
-  //   };
-  //   fetchActive();
-  // }, [page]); // Re-sync when switching pages or on mount
-
-  // const cachedDevices = JSON.parse(
-  //   localStorage.getItem("hub_node_inventory") || "[]",
-  // ).filter((d) => activeDeviceIds.includes(d.id));
-  // const cachedThings = JSON.parse(
-  //   localStorage.getItem("hub_meta_inventory") || "[]",
-  // );
 
   const navLinks = [
     {
@@ -56,41 +37,6 @@ const Dashboard = ({ page = "" }) => {
     },
   ];
 
-  const getPageHeader = () => {
-    switch (page) {
-      case "":
-        return {
-          title: "Home_Center",
-          subtitle: "LIVE_MESH_OVERVIEW",
-          count: null,
-        };
-      case "devices":
-        return {
-          title: "Device_Inventory",
-          subtitle: "TOTAL_NODES_ACTIVE",
-          // count: cachedDevices.length,
-        };
-      case "things":
-        return {
-          title: "Thing_Repository",
-          subtitle: "TOTAL_VIRTUAL_OBJECTS",
-          // count: cachedThings.length,
-        };
-      case "device":
-        return {
-          title: "Device_Details",
-          subtitle: "NODE_INSPECTION",
-        };
-      default:
-        return {
-          title: "Hub_Dashboard",
-          subtitle: "SYSTEM_STATUS_STABLE",
-          count: null,
-        };
-    }
-  };
-
-  const header = getPageHeader();
 
   const renderContent = () => {
     switch (page) {
@@ -104,6 +50,8 @@ const Dashboard = ({ page = "" }) => {
 
       case "things":
         return <ThingsManager />;
+      case "thing":
+        return <ThingsManager />;
 
       default:
         return <HomeManager />;
@@ -114,7 +62,6 @@ const Dashboard = ({ page = "" }) => {
     <div
       className={`relative h-[100dvh] w-full flex flex-col overflow-hidden bg-slate-50 dark:bg-[#0B0E14] text-slate-900 dark:text-white transition-colors duration-200`}
     >
-      <VectorBackground />
 
       {/* Top Header */}
       <header

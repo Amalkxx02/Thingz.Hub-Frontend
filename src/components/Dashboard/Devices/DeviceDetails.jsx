@@ -3,8 +3,6 @@ import { useParams, useNavigate } from "react-router-dom";
 import { apiDevice } from "../../../services/deviceService";
 import { thingService } from "../../../services/thingService";
 import { useTelemetrySocket } from "../../../hooks/useTelemetrySocket";
-import { autoRegisterThings, setCardTypeOverride } from "../../../utils/cardRegistry";
-import { DynamicThingCard } from "../Cards/DynamicThingCard";
 import { SectionHeader } from "../SectionHeader";
 
 const StatCard = ({ label, value, sub }) => (
@@ -30,12 +28,11 @@ const DeviceDetails = () => {
   const navigate = useNavigate();
 
   const [device, setDevice] = useState(null);
-  const [cards, setCards] = useState([]);
+  const [things, setThings] = useState([]);
   const [loading, setLoading] = useState(true);
   const [rotatedSecret, setRotatedSecret] = useState(null);
 
-  const { onlineDevices, telemetry, history, lastUpdatedAt, sendCommand } =
-    useTelemetrySocket();
+  const { onlineDevices, telemetry } = useTelemetrySocket();
 
   const loadDeviceAndThings = useCallback(async () => {
     setLoading(true);
@@ -45,9 +42,7 @@ const DeviceDetails = () => {
         thingService.getThingsByDevice(id).catch(() => []),
       ]);
       setDevice(deviceData);
-      const safeThings = Array.isArray(thingsData) ? thingsData : [];
-      const { cards: registered } = autoRegisterThings(safeThings, [deviceData]);
-      setCards(registered);
+      setThings(Array.isArray(thingsData) ? thingsData : []);
     } catch (err) {
       console.error("Failed to fetch device details:", err);
     } finally {
@@ -95,13 +90,6 @@ const DeviceDetails = () => {
     }
   };
 
-  const handleCardTypeChange = (thingId, newType) => {
-    setCardTypeOverride(thingId, newType);
-    setCards((prev) =>
-      prev.map((c) => (c.id === thingId ? { ...c, cardType: newType } : c))
-    );
-  };
-
   const isLiveOnline = Boolean(onlineDevices[String(id)]);
   const isActive = Boolean(device?.is_active);
   const isRevoked = Boolean(device?.is_revoked);
@@ -111,7 +99,7 @@ const DeviceDetails = () => {
       <SectionHeader
         title={device?.name || (loading ? "Loading Device..." : "Device Details")}
         subtitle={`Hardware ID: ${id}`}
-        count={cards.length}
+        count={things.length}
         actionText={loading ? "Syncing..." : "Sync Sensors"}
         actionIcon="refresh"
         onAction={loadDeviceAndThings}
@@ -149,7 +137,7 @@ const DeviceDetails = () => {
 
       {/* Stat Cards */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <StatCard label="Registered Sensors" value={cards.length} sub="Auto-discovered" />
+        <StatCard label="Registered Sensors" value={things.length} sub="Auto-discovered" />
         <StatCard label="Power State" value={isActive ? "Active" : "Disabled"} sub="Software switch" />
         <StatCard label="Handshake" value={device?.is_registered ? "Verified" : "Pending"} sub="Hardware auth" />
         <StatCard label="Device Type" value={device?.type === 0 ? "Gateway Hub" : "Sensor Node"} sub={`Hint: ${device?.key_hint || "--"}`} />
@@ -169,14 +157,14 @@ const DeviceDetails = () => {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <div className="lg:col-span-2 space-y-4">
           <PanelCard
-            title="Device Sensors & Dynamic Cards"
+            title="Device Sensors"
             icon={
               <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
               </svg>
             }
           >
-            {cards.length === 0 ? (
+            {things.length === 0 ? (
               <div className="h-56 flex flex-col items-center justify-center border border-dashed border-slate-300 dark:border-neutral-800 rounded-xl px-4 text-center">
                 <p className="text-sm font-medium text-slate-600 dark:text-neutral-400">
                   {loading ? "Fetching sensors..." : "No sensors registered on this device"}
@@ -186,19 +174,28 @@ const DeviceDetails = () => {
                 </p>
               </div>
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {cards.map((card) => (
-                  <DynamicThingCard
-                    key={card.id}
-                    card={card}
-                    value={telemetry[card.id]}
-                    history={history[card.id] || []}
-                    isDeviceOnline={isLiveOnline}
-                    lastUpdated={lastUpdatedAt[card.id]}
-                    onCommand={sendCommand}
-                    onChangeCardType={handleCardTypeChange}
-                  />
-                ))}
+              <div className="divide-y divide-slate-200 dark:divide-white/5">
+                {things.map((thing) => {
+                  const tid = String(thing.id);
+                  const val = telemetry[tid];
+                  return (
+                    <div key={tid} className="flex items-center justify-between py-2.5 text-sm">
+                      <div className="min-w-0">
+                        <p className="font-medium text-slate-900 dark:text-white truncate">
+                          {thing.name || thing.slug}
+                        </p>
+                        <p className="text-xs text-slate-500 dark:text-neutral-500 truncate">
+                          {thing.slug}
+                        </p>
+                      </div>
+                      <span className="font-mono text-xs text-slate-700 dark:text-neutral-300 shrink-0">
+                        {val !== undefined && val !== null
+                          ? `${typeof val === "object" ? JSON.stringify(val) : val}${thing.unit ? ` ${thing.unit}` : ""}`
+                          : "--"}
+                      </span>
+                    </div>
+                  );
+                })}
               </div>
             )}
           </PanelCard>
