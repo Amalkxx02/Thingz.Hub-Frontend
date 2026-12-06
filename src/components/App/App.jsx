@@ -4,12 +4,18 @@ import AuthPage from "../../pages/AuthPage";
 import Dashboard from "../../pages/Dashboard";
 import { useAuth } from "../../context";
 import LoadingSpinner from "../common/LoadingSpinner";
+import { ErrorPopupContainer } from "../common/ErrorPopupContainer";
 
 function App() {
   const { user, isAuthLoading } = useAuth();
 
   if (isAuthLoading) {
-    return <LoadingSpinner />;
+    return (
+      <>
+        <LoadingSpinner />
+        <ErrorPopupContainer />
+      </>
+    );
   }
 
   if (!user) {
@@ -19,6 +25,7 @@ function App() {
           <Route path="/auth" element={<AuthPage />} />
           <Route path="*" element={<Navigate to="/auth" replace />} />
         </Routes>
+        <ErrorPopupContainer />
       </>
     );
   }
@@ -34,6 +41,7 @@ function App() {
         <Route path="/things" element={<Dashboard page="things" />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      <ErrorPopupContainer />
     </>
   );
 }

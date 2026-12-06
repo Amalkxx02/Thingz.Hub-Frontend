@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import { getWsBaseUrl } from "../services/apiClient";
+import { emitBackendError } from "../utils/errorBus";
 
 /**
  * Connects to ThingzHub's `/api/v1/websocket/client` WebSocket to stream
@@ -8,6 +9,7 @@ import { getWsBaseUrl } from "../services/apiClient";
 export function useTelemetrySocket({ enabled = true } = {}) {
   const wsRef = useRef(null);
   const reconnectTimerRef = useRef(null);
+  const lastWsErrorAtRef = useRef(0);
 
   const [wsStatus, setWsStatus] = useState("disconnected"); // connected | connecting | disconnected
   const [onlineDevices, setOnlineDevices] = useState({});
@@ -49,6 +51,13 @@ export function useTelemetrySocket({ enabled = true } = {}) {
             ...prev,
             [String(msg.device_id)]: Boolean(msg.online),
           }));
+        } else if (msg.event === "error") {
+          emitBackendError({
+            status: "WS",
+            title: "Realtime Error",
+            message: msg.message || msg.detail || "WebSocket error received from server.",
+            endpoint: "/websocket/client",
+          });
         } else if (msg.event === "telemetry" && msg.data) {
           const now = Date.now();
           setTelemetry((prev) => ({ ...prev, ...msg.data }));
@@ -83,6 +92,16 @@ export function useTelemetrySocket({ enabled = true } = {}) {
     };
 
     ws.onerror = () => {
+      const now = Date.now();
+      if (enabled && now - lastWsErrorAtRef.current > 30000) {
+        lastWsErrorAtRef.current = now;
+        emitBackendError({
+          status: "WS",
+          title: "Realtime Disconnected",
+          message: "Unable to connect to the live telemetry WebSocket.",
+          endpoint: "/websocket/client",
+        });
+      }
       ws.close();
     };
   }, [enabled]);
