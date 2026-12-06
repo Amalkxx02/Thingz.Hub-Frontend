@@ -2,50 +2,24 @@ import React, { useState } from "react";
 import { CARD_TYPE_META, THING_TYPE } from "../../../utils/cardRegistry";
 import {
   WaterLevelVisual,
-  AirQualityVisual,
-  PressureVisual,
-  TemperatureVisual,
-  HumidityVisual,
-  PowerVisual,
-  LightVisual,
-  MotionVisual,
-  ContactVisual,
-  BatteryVisual,
-  FlowVisual,
   SoundVisual,
-  SoilVisual,
-  LocationVisual,
-  ActuatorSwitchVisual,
-  ActuatorSliderVisual,
-  RgbVisual,
+  BarVisual,
+  GaugeVisual,
+  BoolVisual,
+  LightVisual,
   Vector3Visual,
-  StringStatusVisual,
-  DictTelemetryVisual,
-  GenericSensorVisual,
+  SimpleVisual,
 } from "./TelemetryWidgets";
 
 const VISUAL_MAP = {
-  water_level: WaterLevelVisual,
-  air_quality: AirQualityVisual,
-  pressure: PressureVisual,
-  temperature: TemperatureVisual,
-  humidity: HumidityVisual,
-  power: PowerVisual,
-  light: LightVisual,
-  motion: MotionVisual,
-  contact: ContactVisual,
-  battery: BatteryVisual,
-  flow: FlowVisual,
-  sound: SoundVisual,
-  soil: SoilVisual,
-  location: LocationVisual,
-  actuator_switch: ActuatorSwitchVisual,
-  actuator_slider: ActuatorSliderVisual,
-  rgb: RgbVisual,
+  level: WaterLevelVisual,
+  noise: SoundVisual,
+  bar: BarVisual,
+  gauge: GaugeVisual,
+  bool: BoolVisual,
+  lux: LightVisual,
   vector3: Vector3Visual,
-  string_status: StringStatusVisual,
-  dict_telemetry: DictTelemetryVisual,
-  generic_sensor: GenericSensorVisual,
+  simple: SimpleVisual,
 };
 
 const ACCENT_BADGE = {
@@ -81,8 +55,8 @@ export const DynamicThingCard = ({
 }) => {
   const [showConfig, setShowConfig] = useState(false);
 
-  const meta = CARD_TYPE_META[card.cardType] || CARD_TYPE_META.generic_sensor;
-  const VisualComponent = VISUAL_MAP[card.cardType] || GenericSensorVisual;
+  const meta = CARD_TYPE_META[card.cardType] || CARD_TYPE_META.simple;
+  const VisualComponent = VISUAL_MAP[card.cardType] || SimpleVisual;
   const badgeClass = ACCENT_BADGE[meta.accent] || ACCENT_BADGE.emerald;
 
   const isControllable =

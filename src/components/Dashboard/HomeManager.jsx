@@ -77,14 +77,11 @@ const HomeManager = () => {
     const interval = setInterval(() => {
       setDemoTelemetry((prev) => ({
         ...prev,
-        "demo-water": Number((65 + Math.sin(Date.now() / 3000) * 18).toFixed(1)),
-        "demo-aqi": Math.round(35 + Math.abs(Math.sin(Date.now() / 4000)) * 45),
-        "demo-pressure": Number((1012 + Math.cos(Date.now() / 5000) * 8).toFixed(1)),
-        "demo-temp": Number((24 + Math.sin(Date.now() / 4500) * 3.5).toFixed(1)),
-        "demo-humid": Number((54 + Math.cos(Date.now() / 3800) * 7).toFixed(1)),
-        "demo-power": Number((410 + Math.random() * 65).toFixed(1)),
-        "demo-flow": Number((12 + Math.random() * 6).toFixed(1)),
-        "demo-sound": Number((42 + Math.random() * 18).toFixed(1)),
+        "demo-level": Number((65 + Math.sin(Date.now() / 3000) * 18).toFixed(1)),
+        "demo-noise": Number((42 + Math.random() * 18).toFixed(1)),
+        "demo-gauge": Number((24 + Math.sin(Date.now() / 4500) * 3.5).toFixed(1)),
+        "demo-lux": Math.round(500 + Math.sin(Date.now() / 4000) * 250),
+        "demo-simple": Number((32 + Math.random() * 15).toFixed(1)),
       }));
     }, 2500);
 
@@ -270,7 +267,7 @@ const HomeManager = () => {
                 onClick={() => setPreviewAll(true)}
                 className="mt-4 h-8 px-3.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-xs font-medium text-emerald-700 dark:text-emerald-300 transition-colors cursor-pointer"
               >
-                Preview All 20 Card Types
+                Preview All 8 Card Types
               </button>
             )}
           </div>
