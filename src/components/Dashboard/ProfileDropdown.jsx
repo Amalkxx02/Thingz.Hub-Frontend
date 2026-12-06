@@ -1,6 +1,5 @@
 import React, { useState, useRef, useEffect } from "react";
 import { useAuth } from "../../context";
-import { Button } from "../common/Button";
 
 const ProfileDropdown = () => {
   const { user, signOut } = useAuth();
@@ -24,7 +23,7 @@ const ProfileDropdown = () => {
         onClick={() => setIsOpen(!isOpen)}
         className={`flex w-8 aspect-square border-2 border-emerald-500 rounded-full cursor-pointer`}
       >
-        <div>
+        <div className="w-full h-full flex items-center justify-center">
           {user?.profile ? (
             <img
               src={user.profile}
@@ -32,9 +31,7 @@ const ProfileDropdown = () => {
               className="aspect-square rounded-full object-cover"
             />
           ) : (
-            <div
-              className={`flex items-center justify-center font-bold text-xl text-emerald-500`}
-            >
+            <div className="w-full h-full flex items-center justify-center font-bold text-xl text-emerald-500">
               {user?.name ? user.name.charAt(0).toUpperCase() : "U"}
             </div>
           )}
@@ -62,24 +59,26 @@ const ProfileDropdown = () => {
               </div>
             )}
             <div className="flex flex-col">
-              <span className="font-bold text-sm">{user?.name || "User"}</span>
-              <span className="text-xs opacity-50">
+              <span className="font-bold text-sm text-slate-900 dark:text-white">{user?.name || "User"}</span>
+              <span className="text-xs text-slate-500 dark:text-neutral-400">
                 {user?.email || "No email"}
               </span>
             </div>
           </div>
-          <div className="flex flex-col gap-2">
-            <Button
-              className={`text-left px-3 py-2 text-sm rounded-lg bg-transparent dark:bg-transparent text-slate-700 dark:text-neutral-200 hover:bg-slate-100 dark:hover:bg-neutral-800 transition-colors`}
+          <div className="flex flex-col gap-1">
+            <button
+              type="button"
+              className="w-full text-left px-3 py-2 text-sm font-medium rounded-lg text-slate-700 dark:text-neutral-200 hover:bg-slate-100 dark:hover:bg-neutral-800 transition-colors cursor-pointer"
             >
               Settings
-            </Button>
-            <Button
+            </button>
+            <button
+              type="button"
               onClick={() => signOut()}
-              className={`text-left px-3 py-2 text-sm rounded-lg bg-transparent dark:bg-transparent text-red-600 dark:text-red-500 hover:bg-red-500/10 transition-colors`}
+              className="w-full text-left px-3 py-2 text-sm font-medium rounded-lg text-red-600 dark:text-red-400 hover:bg-red-500/10 transition-colors cursor-pointer"
             >
               Sign out
-            </Button>
+            </button>
           </div>
         </div>
       )}
