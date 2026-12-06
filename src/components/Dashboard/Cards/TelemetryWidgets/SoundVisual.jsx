@@ -11,10 +11,10 @@ export const SoundVisual = ({ value, unit = "dB" }) => {
     <div className="space-y-3">
       <div className="flex items-baseline justify-between">
         <div className="flex items-baseline gap-1.5">
-          <span className="text-3xl font-bold text-white">{formatNum(num)}</span>
-          <span className="text-xs text-neutral-400">{unit}</span>
+          <span className="text-3xl font-bold text-slate-900 dark:text-white">{formatNum(num)}</span>
+          <span className="text-xs text-slate-500 dark:text-neutral-400">{unit}</span>
         </div>
-        <span className="text-xs text-violet-400 font-medium">
+        <span className="text-xs text-violet-600 dark:text-violet-400 font-medium">
           {num === null ? "Awaiting" : num < 45 ? "Quiet" : num < 75 ? "Moderate" : "Loud"}
         </span>
       </div>
@@ -25,7 +25,7 @@ export const SoundVisual = ({ value, unit = "dB" }) => {
           return (
             <div
               key={idx}
-              className={`flex-1 rounded-sm transition-all duration-300 ${active ? barColor : "bg-neutral-800"}`}
+              className={`flex-1 rounded-sm transition-all duration-300 ${active ? barColor : "bg-slate-200 dark:bg-neutral-800"}`}
               style={{ height: `${30 + idx * 7}%` }}
             />
           );

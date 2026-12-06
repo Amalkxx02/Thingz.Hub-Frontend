@@ -43,10 +43,10 @@ const ProfileDropdown = () => {
       {/* 2. THE DROPDOWN POPUP DIV */}
       {isOpen && (
         <div
-          className={`absolute top-full right-0 mt-3 w-72 bg-neutral-900 border-2 border-neutral-800 rounded-2xl shadow-2xl p-5 flex flex-col gap-4`}
+          className={`absolute top-full right-0 mt-3 w-72 bg-white dark:bg-neutral-900 border-2 border-slate-200 dark:border-neutral-800 rounded-2xl shadow-2xl p-5 flex flex-col gap-4`}
         >
           <div
-            className={`flex items-center gap-4 pb-4 border-b border-neutral-800`}
+            className={`flex items-center gap-4 pb-4 border-b border-slate-200 dark:border-neutral-800`}
           >
             {user?.profile ? (
               <img
@@ -70,13 +70,13 @@ const ProfileDropdown = () => {
           </div>
           <div className="flex flex-col gap-2">
             <Button
-              className={`text-left px-3 py-2 text-sm rounded-lg hover:bg-neutral-800 transition-colors`}
+              className={`text-left px-3 py-2 text-sm rounded-lg bg-transparent dark:bg-transparent text-slate-700 dark:text-neutral-200 hover:bg-slate-100 dark:hover:bg-neutral-800 transition-colors`}
             >
               Settings
             </Button>
             <Button
               onClick={() => signOut()}
-              className={`text-left px-3 py-2 text-sm rounded-lg text-red-500 hover:bg-red-500/10 transition-colors`}
+              className={`text-left px-3 py-2 text-sm rounded-lg bg-transparent dark:bg-transparent text-red-600 dark:text-red-500 hover:bg-red-500/10 transition-colors`}
             >
               Sign out
             </Button>

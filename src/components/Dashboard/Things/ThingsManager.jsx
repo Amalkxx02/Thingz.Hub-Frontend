@@ -89,7 +89,7 @@ const ThingsManager = () => {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Filter by name, slug, type..."
-              className="h-8 bg-neutral-900/80 border border-white/10 rounded-lg px-3 text-xs text-white placeholder-neutral-500 outline-none focus:border-emerald-500/40"
+              className="h-8 bg-white dark:bg-neutral-900/80 border border-slate-200 dark:border-white/10 rounded-lg px-3 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-neutral-500 outline-none focus:border-emerald-500/40"
             />
           ) : null
         }
@@ -97,15 +97,15 @@ const ThingsManager = () => {
 
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
         {filtered.length === 0 ? (
-          <div className="col-span-full h-56 flex flex-col items-center justify-center border border-dashed border-neutral-800 rounded-xl px-4 text-center">
-            <div className="mb-3 text-neutral-700">
+          <div className="col-span-full h-56 flex flex-col items-center justify-center border border-dashed border-slate-300 dark:border-neutral-800 rounded-xl px-4 text-center">
+            <div className="mb-3 text-slate-400 dark:text-neutral-700">
               <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M12 2L2 7l10 5 10-5-10-5z" />
                 <path d="M2 17l10 5 10-5" />
                 <path d="M2 12l10 5 10-5" />
               </svg>
             </div>
-            <p className="text-sm font-medium text-neutral-400">
+            <p className="text-sm font-medium text-slate-600 dark:text-neutral-400">
               {loading ? "Fetching & auto-registering things..." : "No things found"}
             </p>
             <p className="text-xs text-neutral-500 mt-1">

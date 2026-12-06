@@ -13,19 +13,25 @@
         margin: 0;
         padding: 0;
         box-sizing: border-box;
-        background-color: #232323;
-        color: #f8fafc;
+        background-color: #f8fafc;
+        color: #0f172a;
       }
-      .dark html,
-      .dark body,
-      .dark #root,
       html.dark,
-      body.dark,
-      #root.dark {
-        background-color: #080808;
+      html.dark body,
+      html.dark #root {
+        background-color: #0B0E14;
         color: #f8fafc;
       }
     </style>
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem('hub_theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

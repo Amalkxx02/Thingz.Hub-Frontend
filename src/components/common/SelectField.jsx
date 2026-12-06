@@ -14,7 +14,7 @@ export const SelectField = ({
   return (
     <div className={`space-y-2 ${className}`}>
       {label && (
-        <label htmlFor={id} className="text-[10px] font-black uppercase tracking-[0.2em] opacity-30 px-1">
+        <label htmlFor={id} className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 dark:text-white/40 px-1">
           {label}
         </label>
       )}
@@ -24,7 +24,7 @@ export const SelectField = ({
         value={value}
         onChange={onChange}
         required={required}
-        className={`w-full px-5 py-4 bg-neutral-900 border-neutral-800 rounded-xl border-1 outline-none focus:border-emerald-500 text-sm appearance-none cursor-pointer`}
+        className={`w-full px-5 py-4 bg-white dark:bg-neutral-900 border-slate-300 dark:border-neutral-800 text-slate-900 dark:text-white rounded-xl border-1 outline-none focus:border-emerald-500 text-sm appearance-none cursor-pointer`}
       >
         <option value="" disabled>Select an option</option>
         {options.map((option, index) => {

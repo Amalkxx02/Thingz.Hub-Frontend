@@ -9,15 +9,15 @@ export const ActuatorSliderVisual = ({ value, unit = "%", onCommand, disabled })
     <div className="space-y-3">
       <div className="flex items-baseline justify-between">
         <div className="flex items-baseline gap-1">
-          <span className="text-3xl font-bold text-white">{formatNum(num, 0)}</span>
-          <span className="text-xs text-neutral-400">{unit}</span>
+          <span className="text-3xl font-bold text-slate-900 dark:text-white">{formatNum(num, 0)}</span>
+          <span className="text-xs text-slate-500 dark:text-neutral-400">{unit}</span>
         </div>
         <div className="flex items-center gap-1.5">
           <button
             type="button"
             disabled={disabled}
             onClick={() => onCommand && onCommand(clamp(num - 10, 0, 100))}
-            className="w-7 h-7 rounded-md bg-neutral-800 hover:bg-neutral-700 border border-white/10 text-xs font-bold text-white disabled:opacity-40"
+            className="w-7 h-7 rounded-md bg-slate-100 hover:bg-slate-200 dark:bg-neutral-800 dark:hover:bg-neutral-700 border border-slate-200 dark:border-white/10 text-xs font-bold text-slate-900 dark:text-white disabled:opacity-40"
           >
             -
           </button>
@@ -25,7 +25,7 @@ export const ActuatorSliderVisual = ({ value, unit = "%", onCommand, disabled })
             type="button"
             disabled={disabled}
             onClick={() => onCommand && onCommand(clamp(num + 10, 0, 100))}
-            className="w-7 h-7 rounded-md bg-neutral-800 hover:bg-neutral-700 border border-white/10 text-xs font-bold text-white disabled:opacity-40"
+            className="w-7 h-7 rounded-md bg-slate-100 hover:bg-slate-200 dark:bg-neutral-800 dark:hover:bg-neutral-700 border border-slate-200 dark:border-white/10 text-xs font-bold text-slate-900 dark:text-white disabled:opacity-40"
           >
             +
           </button>
@@ -39,7 +39,7 @@ export const ActuatorSliderVisual = ({ value, unit = "%", onCommand, disabled })
         value={pct}
         disabled={disabled}
         onChange={(e) => onCommand && onCommand(Number(e.target.value))}
-        className="w-full accent-emerald-400 cursor-pointer disabled:opacity-40"
+        className="w-full accent-emerald-600 dark:accent-emerald-400 cursor-pointer disabled:opacity-40"
       />
     </div>
   );

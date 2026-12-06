@@ -22,8 +22,8 @@ export const GenericSensorVisual = ({ value, unit = "", history = [] }) => {
   return (
     <div className="flex items-end justify-between gap-3">
       <div className="flex items-baseline gap-1.5">
-        <span className="text-3xl font-bold text-white">{formatNum(num)}</span>
-        <span className="text-xs text-neutral-400">{unit}</span>
+        <span className="text-3xl font-bold text-slate-900 dark:text-white">{formatNum(num)}</span>
+        <span className="text-xs text-slate-500 dark:text-neutral-400">{unit}</span>
       </div>
       {polyline && (
         <svg viewBox="0 0 120 32" className="w-28 h-8 overflow-visible shrink-0">

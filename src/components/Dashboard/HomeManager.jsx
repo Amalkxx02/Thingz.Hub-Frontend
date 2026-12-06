@@ -163,10 +163,10 @@ const HomeManager = () => {
             <span
               className={`h-8 px-2.5 text-xs font-medium rounded-lg border flex items-center gap-1.5 ${
                 previewAll
-                  ? "border-indigo-500/30 bg-indigo-500/10 text-indigo-300"
+                  ? "border-indigo-500/30 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300"
                   : wsStatus === "connected"
-                  ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400"
-                  : "border-white/10 bg-neutral-900/80 text-neutral-400"
+                  ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
+                  : "border-slate-200 dark:border-white/10 bg-white dark:bg-neutral-900/80 text-slate-600 dark:text-neutral-400"
               }`}
             >
               <span
@@ -186,8 +186,8 @@ const HomeManager = () => {
               onClick={() => setPreviewAll((p) => !p)}
               className={`h-8 px-3 text-xs font-medium rounded-lg border transition-colors cursor-pointer ${
                 previewAll
-                  ? "bg-emerald-500/15 border-emerald-500/40 text-emerald-300"
-                  : "bg-neutral-900/80 border-white/10 text-neutral-300 hover:text-white hover:border-white/20"
+                  ? "bg-emerald-500/15 border-emerald-500/40 text-emerald-700 dark:text-emerald-300"
+                  : "bg-white dark:bg-neutral-900/80 border-slate-200 dark:border-white/10 text-slate-700 dark:text-neutral-300 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-white/20"
               }`}
             >
               {previewAll ? "Exit Card Showcase" : "Preview All Cards"}
@@ -197,12 +197,12 @@ const HomeManager = () => {
       />
 
       {autoRegNotice && !previewAll && (
-        <div className="px-4 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-300 flex items-center justify-between">
+        <div className="px-4 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-700 dark:text-emerald-300 flex items-center justify-between">
           <span>{autoRegNotice}</span>
           <button
             type="button"
             onClick={() => setAutoRegNotice(null)}
-            className="text-emerald-400 hover:text-white ml-4 cursor-pointer"
+            className="text-emerald-600 dark:text-emerald-400 hover:text-slate-900 dark:hover:text-white ml-4 cursor-pointer"
           >
             Dismiss
           </button>
@@ -211,7 +211,7 @@ const HomeManager = () => {
 
       {(activeCards.length > 0 || devices.length > 0) && (
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-1 bg-neutral-900/70 border border-white/5 p-1 rounded-lg">
+          <div className="flex items-center gap-1 bg-slate-200/70 dark:bg-neutral-900/70 border border-slate-200 dark:border-white/5 p-1 rounded-lg">
             {[
               { id: "all", label: "All" },
               { id: "sensors", label: "Sensors" },
@@ -223,8 +223,8 @@ const HomeManager = () => {
                 onClick={() => setFilter(tab.id)}
                 className={`px-3 py-1 text-xs rounded-md transition-colors cursor-pointer ${
                   filter === tab.id
-                    ? "bg-emerald-500/15 text-emerald-400 font-medium"
-                    : "text-neutral-400 hover:text-white"
+                    ? "bg-white dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 font-medium shadow-xs dark:shadow-none"
+                    : "text-slate-600 dark:text-neutral-400 hover:text-slate-900 dark:hover:text-white"
                 }`}
               >
                 {tab.label}
@@ -236,7 +236,7 @@ const HomeManager = () => {
             <select
               value={selectedDevice}
               onChange={(e) => setSelectedDevice(e.target.value)}
-              className="h-8 bg-neutral-900/80 border border-white/10 rounded-lg px-3 text-xs text-neutral-200 outline-none"
+              className="h-8 bg-white dark:bg-neutral-900/80 border border-slate-200 dark:border-white/10 rounded-lg px-3 text-xs text-slate-800 dark:text-neutral-200 outline-none"
             >
               <option value="all">All Devices ({devices.length})</option>
               {devices.map((d) => (
@@ -251,24 +251,24 @@ const HomeManager = () => {
 
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
         {filteredCards.length === 0 ? (
-          <div className="col-span-full h-56 flex flex-col items-center justify-center border border-dashed border-neutral-800 rounded-xl px-4 text-center">
-            <div className="mb-3 text-neutral-700">
+          <div className="col-span-full h-56 flex flex-col items-center justify-center border border-dashed border-slate-300 dark:border-neutral-800 rounded-xl px-4 text-center">
+            <div className="mb-3 text-slate-400 dark:text-neutral-700">
               <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
                 <polyline points="9 22 9 12 15 12 15 22" />
               </svg>
             </div>
-            <p className="text-sm font-medium text-neutral-400">
+            <p className="text-sm font-medium text-slate-600 dark:text-neutral-400">
               {loading ? "Fetching & auto-registering sensors..." : "No telemetry cards registered"}
             </p>
-            <p className="text-xs text-neutral-500 mt-1 max-w-md">
+            <p className="text-xs text-slate-500 dark:text-neutral-500 mt-1 max-w-md">
               Sensors fetched from your devices are automatically registered here with dynamic UI cards.
             </p>
             {!loading && (
               <button
                 type="button"
                 onClick={() => setPreviewAll(true)}
-                className="mt-4 h-8 px-3.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-xs font-medium text-emerald-300 transition-colors cursor-pointer"
+                className="mt-4 h-8 px-3.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-xs font-medium text-emerald-700 dark:text-emerald-300 transition-colors cursor-pointer"
               >
                 Preview All 20 Card Types
               </button>

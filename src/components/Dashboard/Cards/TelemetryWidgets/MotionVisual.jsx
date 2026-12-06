@@ -9,10 +9,10 @@ export const MotionVisual = ({ value }) => {
       <div className="flex items-center gap-3">
         <div className={`relative w-11 h-11 rounded-full flex items-center justify-center border ${
           !hasValue
-            ? "border-neutral-700 bg-neutral-800/40 text-neutral-500"
+            ? "border-slate-300 dark:border-neutral-700 bg-slate-100 dark:bg-neutral-800/40 text-slate-500 dark:text-neutral-500"
             : detected
-            ? "border-emerald-500/40 bg-emerald-500/15 text-emerald-400"
-            : "border-neutral-700 bg-neutral-900 text-neutral-400"
+            ? "border-emerald-500/40 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
+            : "border-slate-300 dark:border-neutral-700 bg-slate-100 dark:bg-neutral-900 text-slate-500 dark:text-neutral-400"
         }`}>
           {detected && (
             <span className="absolute inset-0 rounded-full border border-emerald-400/50 animate-ping" />
@@ -22,10 +22,10 @@ export const MotionVisual = ({ value }) => {
           </svg>
         </div>
         <div>
-          <p className={`text-base font-semibold ${!hasValue ? "text-neutral-500" : detected ? "text-emerald-400" : "text-neutral-300"}`}>
+          <p className={`text-base font-semibold ${!hasValue ? "text-slate-500 dark:text-neutral-500" : detected ? "text-emerald-600 dark:text-emerald-400" : "text-slate-700 dark:text-neutral-300"}`}>
             {!hasValue ? "Awaiting" : detected ? "Motion Detected" : "Area Clear"}
           </p>
-          <p className="text-xs text-neutral-500">Real-time presence state</p>
+          <p className="text-xs text-slate-500 dark:text-neutral-500">Real-time presence state</p>
         </div>
       </div>
     </div>

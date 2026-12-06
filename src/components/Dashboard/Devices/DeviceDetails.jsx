@@ -8,18 +8,18 @@ import { DynamicThingCard } from "../Cards/DynamicThingCard";
 import { SectionHeader } from "../SectionHeader";
 
 const StatCard = ({ label, value, sub }) => (
-  <div className="bg-neutral-900/65 border border-white/5 rounded-xl p-4 backdrop-blur-sm">
-    <p className="text-xs text-neutral-500 mb-1.5">{label}</p>
-    <p className="text-lg font-semibold text-white">{value}</p>
-    {sub && <p className="text-[11px] text-neutral-500 mt-1">{sub}</p>}
+  <div className="bg-white/90 dark:bg-neutral-900/65 border border-slate-200 dark:border-white/5 rounded-xl p-4 shadow-xs dark:shadow-none backdrop-blur-sm">
+    <p className="text-xs text-slate-500 dark:text-neutral-500 mb-1.5">{label}</p>
+    <p className="text-lg font-semibold text-slate-900 dark:text-white">{value}</p>
+    {sub && <p className="text-[11px] text-slate-500 dark:text-neutral-500 mt-1">{sub}</p>}
   </div>
 );
 
 const PanelCard = ({ title, icon, children }) => (
-  <div className="bg-neutral-900/65 border border-white/5 rounded-xl p-5 backdrop-blur-sm">
+  <div className="bg-white/90 dark:bg-neutral-900/65 border border-slate-200 dark:border-white/5 rounded-xl p-5 shadow-xs dark:shadow-none backdrop-blur-sm">
     <div className="flex items-center gap-2 mb-4">
-      <span className="text-neutral-500">{icon}</span>
-      <h3 className="text-sm font-semibold text-white">{title}</h3>
+      <span className="text-slate-500 dark:text-neutral-500">{icon}</span>
+      <h3 className="text-sm font-semibold text-slate-900 dark:text-white">{title}</h3>
     </div>
     {children}
   </div>
@@ -120,7 +120,7 @@ const DeviceDetails = () => {
             <button
               type="button"
               onClick={() => navigate(-1)}
-              className="h-8 px-3 text-xs font-medium bg-neutral-900/80 border border-white/10 text-neutral-300 hover:text-white hover:border-white/20 rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer"
+              className="h-8 px-3 text-xs font-medium bg-white dark:bg-neutral-900/80 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-neutral-300 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-white/20 rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer"
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="m15 18-6-6 6-6" />
@@ -130,10 +130,10 @@ const DeviceDetails = () => {
             <span
               className={`h-8 px-2.5 text-xs font-medium rounded-lg border flex items-center gap-1.5 ${
                 isRevoked
-                  ? "text-rose-400 bg-rose-500/10 border-rose-500/20"
+                  ? "text-rose-600 dark:text-rose-400 bg-rose-500/10 border-rose-500/20"
                   : isLiveOnline
-                  ? "text-emerald-400 bg-emerald-500/10 border-emerald-500/20"
-                  : "text-neutral-400 bg-neutral-900/80 border-white/10"
+                  ? "text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/20"
+                  : "text-slate-600 dark:text-neutral-400 bg-white dark:bg-neutral-900/80 border-slate-200 dark:border-white/10"
               }`}
             >
               <span
@@ -158,10 +158,10 @@ const DeviceDetails = () => {
       {/* Rotated Key Banner */}
       {rotatedSecret && (
         <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 space-y-1">
-          <p className="text-xs font-semibold text-amber-300">
+          <p className="text-xs font-semibold text-amber-700 dark:text-amber-300">
             New Device API Secret (copy now — shown once)
           </p>
-          <p className="text-sm font-mono text-white break-all">{rotatedSecret}</p>
+          <p className="text-sm font-mono text-slate-900 dark:text-white break-all">{rotatedSecret}</p>
         </div>
       )}
 
@@ -177,11 +177,11 @@ const DeviceDetails = () => {
             }
           >
             {cards.length === 0 ? (
-              <div className="h-56 flex flex-col items-center justify-center border border-dashed border-neutral-800 rounded-xl px-4 text-center">
-                <p className="text-sm font-medium text-neutral-400">
+              <div className="h-56 flex flex-col items-center justify-center border border-dashed border-slate-300 dark:border-neutral-800 rounded-xl px-4 text-center">
+                <p className="text-sm font-medium text-slate-600 dark:text-neutral-400">
                   {loading ? "Fetching sensors..." : "No sensors registered on this device"}
                 </p>
-                <p className="text-xs text-neutral-500 mt-1">
+                <p className="text-xs text-slate-500 dark:text-neutral-500 mt-1">
                   Sensors streamed by this hardware unit will appear here automatically
                 </p>
               </div>
@@ -216,7 +216,7 @@ const DeviceDetails = () => {
             <button
               type="button"
               onClick={handleToggleDevice}
-              className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-neutral-800 hover:bg-neutral-700 text-white rounded-lg text-xs transition-colors border border-neutral-700/50 font-medium cursor-pointer"
+              className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-slate-100 hover:bg-slate-200 dark:bg-neutral-800 dark:hover:bg-neutral-700 text-slate-900 dark:text-white rounded-lg text-xs transition-colors border border-slate-200 dark:border-neutral-700/50 font-medium cursor-pointer"
             >
               <span className={`h-1.5 w-1.5 rounded-full ${isActive ? "bg-neutral-500" : "bg-emerald-500"}`} />
               {isActive ? "Deactivate Device" : "Activate Device"}
@@ -235,7 +235,7 @@ const DeviceDetails = () => {
               <button
                 type="button"
                 onClick={handleRotateKey}
-                className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-amber-500/10 hover:bg-amber-500/15 text-amber-400 rounded-lg text-xs transition-colors border border-amber-500/20 font-medium cursor-pointer"
+                className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-amber-500/10 hover:bg-amber-500/15 text-amber-700 dark:text-amber-400 rounded-lg text-xs transition-colors border border-amber-500/20 font-medium cursor-pointer"
               >
                 Rotate Auth Key
               </button>
@@ -244,7 +244,7 @@ const DeviceDetails = () => {
                 type="button"
                 onClick={handleRevoke}
                 disabled={isRevoked}
-                className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-red-500/10 hover:bg-red-500/15 text-red-400 rounded-lg text-xs transition-colors border border-red-500/20 font-medium disabled:opacity-40 cursor-pointer"
+                className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-red-500/10 hover:bg-red-500/15 text-red-600 dark:text-red-400 rounded-lg text-xs transition-colors border border-red-500/20 font-medium disabled:opacity-40 cursor-pointer"
               >
                 {isRevoked ? "Device Revoked" : "Revoke Device"}
               </button>
@@ -252,7 +252,7 @@ const DeviceDetails = () => {
               <button
                 type="button"
                 onClick={handleDelete}
-                className="w-full flex items-center justify-center gap-2 px-4 py-2 bg-neutral-900 hover:bg-red-950/50 text-neutral-400 hover:text-red-300 rounded-lg text-xs transition-colors border border-white/5 cursor-pointer"
+                className="w-full flex items-center justify-center gap-2 px-4 py-2 bg-slate-100 hover:bg-red-50 dark:bg-neutral-900 dark:hover:bg-red-950/50 text-slate-600 hover:text-red-600 dark:text-neutral-400 dark:hover:text-red-300 rounded-lg text-xs transition-colors border border-slate-200 dark:border-white/5 cursor-pointer"
               >
                 Delete Device
               </button>

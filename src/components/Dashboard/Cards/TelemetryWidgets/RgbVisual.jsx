@@ -71,29 +71,29 @@ export const RgbVisual = ({ value, dataType, onCommand, disabled }) => {
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
           <div
-            className="w-10 h-10 rounded-lg border border-white/15 shrink-0 transition-all duration-300"
+            className="w-10 h-10 rounded-lg border border-slate-300 dark:border-white/15 shrink-0 transition-all duration-300"
             style={{
               backgroundColor: hex,
               boxShadow: isOff ? "none" : `0 0 18px ${hex}55`,
             }}
           />
           <div className="min-w-0">
-            <p className="text-sm font-semibold text-white font-mono uppercase">
+            <p className="text-sm font-semibold text-slate-900 dark:text-white font-mono uppercase">
               {hasValue ? (isOff ? "Off" : hex) : "Awaiting"}
             </p>
-            <p className="text-[11px] text-neutral-500 font-mono truncate">
+            <p className="text-[11px] text-slate-500 dark:text-neutral-500 font-mono truncate">
               RGB({r}, {g}, {b})
             </p>
           </div>
         </div>
 
         <label
-          className={`relative h-8 px-2.5 rounded-lg border border-white/10 bg-neutral-800/80 hover:bg-neutral-800 text-xs font-medium text-neutral-200 flex items-center gap-1.5 shrink-0 transition-colors ${
+          className={`relative h-8 px-2.5 rounded-lg border border-slate-200 dark:border-white/10 bg-slate-100 hover:bg-slate-200 dark:bg-neutral-800/80 dark:hover:bg-neutral-800 text-xs font-medium text-slate-700 dark:text-neutral-200 flex items-center gap-1.5 shrink-0 transition-colors ${
             disabled || !onCommand ? "opacity-40 cursor-not-allowed" : "cursor-pointer"
           }`}
         >
           <span
-            className="w-3 h-3 rounded-full border border-white/20"
+            className="w-3 h-3 rounded-full border border-slate-300 dark:border-white/20"
             style={{ backgroundColor: hex }}
           />
           Pick Color
@@ -122,8 +122,8 @@ export const RgbVisual = ({ value, dataType, onCommand, disabled }) => {
                 disabled || !onCommand ? "opacity-40 cursor-not-allowed" : "cursor-pointer hover:scale-110"
               } ${
                 isSelected
-                  ? "border-white ring-2 ring-white/25 scale-105"
-                  : "border-white/15"
+                  ? "border-slate-900 dark:border-white ring-2 ring-slate-900/25 dark:ring-white/25 scale-105"
+                  : "border-slate-300 dark:border-white/15"
               }`}
               style={{ backgroundColor: preset.hex }}
             />

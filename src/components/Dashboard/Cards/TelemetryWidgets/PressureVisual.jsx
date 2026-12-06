@@ -26,7 +26,7 @@ export const PressureVisual = ({ value, unit = "hPa" }) => {
           <path
             d="M 12 50 A 38 38 0 0 1 88 50"
             fill="none"
-            stroke="rgba(255,255,255,0.08)"
+            className="stroke-slate-200 dark:stroke-white/10"
             strokeWidth="8"
             strokeLinecap="round"
           />
@@ -41,18 +41,18 @@ export const PressureVisual = ({ value, unit = "hPa" }) => {
             className="transition-all duration-700"
           />
         </svg>
-        <span className="absolute bottom-0 text-[10px] text-neutral-400 font-mono">
+        <span className="absolute bottom-0 text-[10px] text-slate-500 dark:text-neutral-400 font-mono">
           {Math.round(pct)}%
         </span>
       </div>
 
       <div className="flex-1 text-right">
         <div className="flex items-baseline justify-end gap-1.5">
-          <span className="text-2xl font-bold text-white">{formatNum(num)}</span>
-          <span className="text-xs text-neutral-400">{unit}</span>
+          <span className="text-2xl font-bold text-slate-900 dark:text-white">{formatNum(num)}</span>
+          <span className="text-xs text-slate-500 dark:text-neutral-400">{unit}</span>
         </div>
-        <p className="text-xs text-indigo-400 font-medium mt-1">{zone}</p>
-        <p className="text-[10px] text-neutral-500 mt-0.5">
+        <p className="text-xs text-indigo-600 dark:text-indigo-400 font-medium mt-1">{zone}</p>
+        <p className="text-[10px] text-slate-500 dark:text-neutral-500 mt-0.5">
           Range {min}–{max} {unit}
         </p>
       </div>

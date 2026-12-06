@@ -23,11 +23,11 @@ export const Vector3Visual = ({ value, unit = "" }) => {
         const pct = ax.val === null ? 0 : clamp((Math.abs(ax.val) / 15) * 100, 4, 100);
         return (
           <div key={ax.label} className="flex items-center gap-2.5 text-xs">
-            <span className="w-4 font-bold text-neutral-400">{ax.label}</span>
-            <div className="flex-1 h-1.5 rounded-full bg-neutral-800 overflow-hidden">
+            <span className="w-4 font-bold text-slate-500 dark:text-neutral-400">{ax.label}</span>
+            <div className="flex-1 h-1.5 rounded-full bg-slate-200 dark:bg-neutral-800 overflow-hidden">
               <div className={`h-full rounded-full ${ax.color} transition-all duration-300`} style={{ width: `${pct}%` }} />
             </div>
-            <span className="w-16 text-right font-mono text-neutral-200">
+            <span className="w-16 text-right font-mono text-slate-800 dark:text-neutral-200">
               {formatNum(ax.val, 2)} {unit}
             </span>
           </div>

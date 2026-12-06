@@ -4,6 +4,7 @@ import { InteractiveDotGrid } from "../components/styles/InteractiveDotGrid";
 import { LoginForm } from "../components/Auth/LoginForm";
 import { RecoveryForm } from "../components/Auth/RecoveryForm";
 import { RegisterForm } from "../components/Auth/RegisterForm";
+import { ThemeToggle } from "../components/common/ThemeToggle";
 
 const AuthPage = () => {
   const [authMode, setAuthMode] = useState("sign_in"); // 'sign_in', 'sign_up', 'recovery'
@@ -33,8 +34,11 @@ const AuthPage = () => {
 
   return (
     <main
-      className={`relative min-h-[100dvh] w-full flex bg-[#0f172b]/50 text-white`}
+      className={`relative min-h-[100dvh] w-full flex bg-slate-50 dark:bg-[#0f172b]/50 text-slate-900 dark:text-white transition-colors duration-200`}
     >
+      <div className="absolute top-4 right-4 z-30">
+        <ThemeToggle />
+      </div>
       <div
         className="absolute inset-0 pointer-events-none z-0 "
         style={{

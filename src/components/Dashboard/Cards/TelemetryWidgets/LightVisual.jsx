@@ -19,12 +19,12 @@ export const LightVisual = ({ value, unit = "lux" }) => {
       <div className="flex-1 min-w-0">
         <div className="flex items-baseline justify-between">
           <div className="flex items-baseline gap-1.5">
-            <span className="text-2xl font-bold text-white">{formatNum(num, 0)}</span>
-            <span className="text-xs text-neutral-400">{unit}</span>
+            <span className="text-2xl font-bold text-slate-900 dark:text-white">{formatNum(num, 0)}</span>
+            <span className="text-xs text-slate-500 dark:text-neutral-400">{unit}</span>
           </div>
-          <span className="text-xs text-amber-400 font-medium">{level}</span>
+          <span className="text-xs text-amber-600 dark:text-amber-400 font-medium">{level}</span>
         </div>
-        <div className="mt-2.5 h-1.5 w-full rounded-full bg-neutral-800 overflow-hidden">
+        <div className="mt-2.5 h-1.5 w-full rounded-full bg-slate-200 dark:bg-neutral-800 overflow-hidden">
           <div className="h-full rounded-full bg-amber-400 transition-all duration-500" style={{ width: `${pct}%` }} />
         </div>
       </div>

@@ -100,19 +100,19 @@ export const DeviceForm = ({ onSuccess, onCancel }) => {
 
           <div className="space-y-4">
             <div className="space-y-2">
-              <label className="text-[10px] font-black uppercase tracking-[0.2em] opacity-30 px-1">
+              <label className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 dark:text-white/40 px-1">
                 Device ID
               </label>
-              <div className={`w-full px-5 py-4 bg-neutral-900 border-neutral-800 rounded-xl border-1 flex items-center justify-between`}>
+              <div className={`w-full px-5 py-4 bg-slate-100 dark:bg-neutral-900 border-slate-200 dark:border-neutral-800 rounded-xl border-1 flex items-center justify-between`}>
                 <span className="font-mono text-sm">{deviceCreds.id}</span>
               </div>
             </div>
 
             <div className="space-y-2">
-              <label className="text-[10px] font-black uppercase tracking-[0.2em] opacity-30 px-1">
+              <label className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 dark:text-white/40 px-1">
                 Device Secret
               </label>
-              <div className={`w-full px-5 py-4 bg-neutral-900 border-neutral-800 rounded-xl border-1 flex items-center justify-between`}>
+              <div className={`w-full px-5 py-4 bg-slate-100 dark:bg-neutral-900 border-slate-200 dark:border-neutral-800 rounded-xl border-1 flex items-center justify-between`}>
                 <span className="font-mono text-sm">{deviceCreds.secret}</span>
               </div>
             </div>
