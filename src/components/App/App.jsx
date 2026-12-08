@@ -39,6 +39,8 @@ function App() {
         <Route path="/device/:id" element={<Dashboard page="device" />} />
 
         <Route path="/things" element={<Dashboard page="things" />} />
+        <Route path="/things/:id" element={<Dashboard page="thing" />} />
+
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       <ErrorPopupContainer />
