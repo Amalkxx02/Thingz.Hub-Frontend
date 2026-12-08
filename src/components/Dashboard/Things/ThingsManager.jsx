@@ -3,6 +3,7 @@ import { SectionHeader } from "../SectionHeader";
 import { thingService } from "../../../services/thingService";
 import { apiDevice } from "../../../services/deviceService";
 import { useTelemetrySocket } from "../../../hooks/useTelemetrySocket";
+import { ThingCard } from "./ThingCard";
 
 const ThingsManager = () => {
   const [things, setThings] = useState([]);
@@ -91,7 +92,7 @@ const ThingsManager = () => {
           </p>
         </div>
       ) : (
-        <div className="divide-y divide-slate-200 dark:divide-white/5 border border-slate-200 dark:border-white/5 rounded-xl bg-white/90 dark:bg-neutral-900/65 overflow-hidden">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
           {filtered.map((thing) => {
             const id = String(thing.id);
             const device = deviceMap.get(String(thing.device_id));
@@ -99,32 +100,13 @@ const ThingsManager = () => {
             const val = telemetry[id];
 
             return (
-              <div
+              <ThingCard
                 key={id}
-                className="flex items-center justify-between gap-4 px-4 py-3 text-sm"
-              >
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2">
-                    <span
-                      className={`h-2 w-2 rounded-full shrink-0 ${
-                        isOnline ? "bg-emerald-400" : "bg-neutral-500"
-                      }`}
-                    />
-                    <span className="font-medium text-slate-900 dark:text-white truncate">
-                      {thing.name || thing.slug}
-                    </span>
-                  </div>
-                  <p className="text-xs text-slate-500 dark:text-neutral-500 pl-4 truncate">
-                    {device?.name || `Device ${String(thing.device_id).slice(0, 6)}`} · {thing.slug}
-                  </p>
-                </div>
-
-                <div className="text-right shrink-0 font-mono text-xs text-slate-700 dark:text-neutral-300">
-                  {val !== undefined && val !== null
-                    ? `${typeof val === "object" ? JSON.stringify(val) : val}${thing.unit ? ` ${thing.unit}` : ""}`
-                    : "--"}
-                </div>
-              </div>
+                thing={thing}
+                device={device}
+                isOnline={isOnline}
+                value={val}
+              />
             );
           })}
         </div>

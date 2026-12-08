@@ -3,6 +3,7 @@ import { SectionHeader } from "./SectionHeader";
 import { apiDevice } from "../../services/deviceService";
 import { thingService } from "../../services/thingService";
 import { useTelemetrySocket } from "../../hooks/useTelemetrySocket";
+import { ThingCard } from "./Things/ThingCard";
 
 const HomeManager = () => {
   const [things, setThings] = useState([]);
@@ -51,8 +52,8 @@ const HomeManager = () => {
     wsStatus === "connected"
       ? "Live Connected"
       : wsStatus === "connecting"
-      ? "Connecting..."
-      : "Standby";
+        ? "Connecting..."
+        : "Standby";
 
   return (
     <div className="space-y-5">
@@ -65,16 +66,14 @@ const HomeManager = () => {
         onAction={syncOverview}
         rightSlot={
           <span
-            className={`h-8 px-2.5 text-xs font-medium rounded-lg border flex items-center gap-1.5 ${
-              wsStatus === "connected"
-                ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
-                : "border-slate-200 dark:border-white/10 bg-white dark:bg-neutral-900/80 text-slate-600 dark:text-neutral-400"
-            }`}
+            className={`h-8 px-2.5 text-xs font-medium rounded-lg border flex items-center gap-1.5 ${wsStatus === "connected"
+              ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
+              : "border-slate-200 dark:border-white/10 bg-white dark:bg-neutral-900/80 text-slate-600 dark:text-neutral-400"
+              }`}
           >
             <span
-              className={`w-1.5 h-1.5 rounded-full ${
-                wsStatus === "connected" ? "bg-emerald-400" : "bg-neutral-500"
-              }`}
+              className={`w-1.5 h-1.5 rounded-full ${wsStatus === "connected" ? "bg-emerald-400" : "bg-neutral-500"
+                }`}
             />
             {wsLabel}
           </span>
@@ -114,46 +113,21 @@ const HomeManager = () => {
           </p>
         </div>
       ) : (
-        <div className="divide-y divide-slate-200 dark:divide-white/5 border border-slate-200 dark:border-white/5 rounded-xl bg-white/90 dark:bg-neutral-900/65 overflow-hidden">
+        <div className="grid grid-cols-5 sm:grid-cols-5 xl:grid-cols-5npm gap-4">
           {filteredThings.map((thing) => {
             const id = String(thing.id);
             const device = deviceMap.get(String(thing.device_id));
             const isOnline = Boolean(onlineDevices[String(thing.device_id)]);
             const val = telemetry[id];
-            const updated = lastUpdatedAt[id];
 
             return (
-              <div
+              <ThingCard
                 key={id}
-                className="flex items-center justify-between gap-4 px-4 py-3 text-sm"
-              >
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2">
-                    <span
-                      className={`h-2 w-2 rounded-full shrink-0 ${
-                        isOnline ? "bg-emerald-400" : "bg-neutral-500"
-                      }`}
-                    />
-                    <span className="font-medium text-slate-900 dark:text-white truncate">
-                      {thing.name || thing.slug}
-                    </span>
-                  </div>
-                  <p className="text-xs text-slate-500 dark:text-neutral-500 pl-4 truncate">
-                    {device?.name || `Device ${String(thing.device_id).slice(0, 6)}`} · {thing.slug}
-                  </p>
-                </div>
-
-                <div className="text-right shrink-0">
-                  <p className="font-mono font-semibold text-slate-900 dark:text-white">
-                    {val !== undefined && val !== null
-                      ? `${typeof val === "object" ? JSON.stringify(val) : val}${thing.unit ? ` ${thing.unit}` : ""}`
-                      : "--"}
-                  </p>
-                  <p className="text-[10px] font-mono text-slate-400 dark:text-neutral-500">
-                    {updated ? new Date(updated).toLocaleTimeString() : isOnline ? "Live" : "Standby"}
-                  </p>
-                </div>
-              </div>
+                thing={thing}
+                device={device}
+                isOnline={isOnline}
+                value={val}
+              />
             );
           })}
         </div>

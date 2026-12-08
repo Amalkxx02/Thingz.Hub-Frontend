@@ -6,11 +6,14 @@ import Logo from "../components/Logo";
 import ProfileDropdown from "../components/Dashboard/ProfileDropdown";
 import { ThemeToggle } from "../components/common/ThemeToggle";
 
+import HomeManager from "../components/Dashboard/HomeManager";
+
 import DevicesManager from "../components/Dashboard/Devices/DevicesManager";
 import DeviceDetails from "../components/Dashboard/Devices/DeviceDetails";
 
 import ThingsManager from "../components/Dashboard/Things/ThingsManager";
-import HomeManager from "../components/Dashboard/HomeManager";
+import ThingDetails from "../components/Dashboard/Things/ThingDetails";
+
 
 const Dashboard = ({ page = "" }) => {
 
@@ -51,7 +54,7 @@ const Dashboard = ({ page = "" }) => {
       case "things":
         return <ThingsManager />;
       case "thing":
-        return <ThingsManager />;
+        return <ThingDetails />;
 
       default:
         return <HomeManager />;
@@ -102,7 +105,12 @@ const Dashboard = ({ page = "" }) => {
             <div className="h-px bg-slate-200 dark:bg-white/5 mx-2 my-1" />
 
             {navLinks.map((link) => {
-              const isActive = page === link.id;
+              const isActive =
+                link.id === "devices"
+                  ? page === "devices" || page === "device"
+                  : page === "things"
+                  ? page === "things" || page === "thing"
+                  : false;
               return (
                 <Link
                   key={link.id}
